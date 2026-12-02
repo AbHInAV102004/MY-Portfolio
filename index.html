@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,11 +7,21 @@
     <meta name="description" content="Portfolio of Abhinav TP, Digital Marketing Executive and Social Media Presenter specializing in SEO, social media content, and on-camera presenting, with basic familiarity in Google and Meta ads and ad creative support.">
     <meta name="keywords" content="Abhinav TP, Digital Marketing Executive, Social Media Presenter, SEO, Content Creation, Instagram Reels">
     <meta name="author" content="Abhinav TP">
+    <meta name="theme-color" content="#0B1020">
 
     <!-- Open Graph / SEO Meta Tags -->
     <meta property="og:title" content="Abhinav TP — Digital Marketing Executive & Social Media Presenter">
     <meta property="og:description" content="Digital Marketing Executive & On-Camera Host focusing on SEO, social media content, and video presenting.">
     <meta property="og:type" content="website">
+
+    <!-- Preload Hero Image for Instant LCP -->
+    <link rel="preload" as="image" href="./abhinav-profile.webp" fetchpriority="high">
+
+    <!-- Non-Blocking Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap"></noscript>
 
     <!-- Structured Data (JSON-LD) for SEO -->
     <script type="application/ld+json">
@@ -35,318 +45,931 @@
     }
     </script>
 
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        midnight: '#0B1020',
-                        navy: '#171F35',
-                        surface: '#1F2943',
-                        surfaceHover: '#2A3656',
-                        ice: '#E8EEFF',
-                        electricViolet: '#6965FF',
-                        electricGlow: '#8582FF',
-                    },
-                    fontFamily: {
-                        sans: ['Outfit', 'Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- Google Fonts & Embed Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://www.instagram.com" crossorigin>
-    <link rel="preconnect" href="https://static.cdninstagram.com" crossorigin>
-
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <style>
-        body {
-            background-color: #0B1020;
-            color: #E8EEFF;
-            font-family: 'Outfit', 'Inter', sans-serif;
+        :root {
+            --midnight: #0B1020;
+            --navy: #171F35;
+            --surface: #1F2943;
+            --surface-hover: #2A3656;
+            --ice: #E8EEFF;
+            --muted: #B8C4E0;
+            --violet: #5852F2;
+            --violet-bright: #7C78FF;
+            --border: rgba(124, 120, 255, 0.25);
         }
-        .glass-nav {
-            background: rgba(23, 31, 53, 0.85);
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--midnight);
+            color: var(--ice);
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+        }
+
+        body {
+            background-color: var(--midnight);
+            color: var(--ice);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--violet-bright);
+            outline-offset: 3px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header & Navigation */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            height: 5rem;
+            background: rgba(23, 31, 53, 0.92);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(105, 101, 255, 0.15);
+            border-bottom: 1px solid var(--border);
         }
-        .glass-card {
-            background: rgba(23, 31, 53, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(105, 101, 255, 0.18);
+
+        .nav-inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
-        .glass-card:hover {
-            border-color: rgba(105, 101, 255, 0.5);
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
         }
-        ::-webkit-scrollbar {
-            width: 8px;
+
+        .brand-logo {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.5rem;
+            background: linear-gradient(135deg, var(--violet), #4338CA);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: #FFFFFF;
+            transition: transform 0.2s ease;
         }
-        ::-webkit-scrollbar-track {
-            background: #0B1020;
+
+        .brand:hover .brand-logo {
+            transform: scale(1.05);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #171F35;
-            border-radius: 4px;
+
+        .brand-name {
+            display: block;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            color: var(--ice);
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #6965FF;
+
+        .brand-sub {
+            display: block;
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #A5A2FF;
         }
-        .cinematic-glow {
-            box-shadow: 0 0 40px -5px rgba(105, 101, 255, 0.2);
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--muted);
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #FFFFFF;
+        }
+
+        .nav-cta {
+            padding: 0.55rem 1.15rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background-color: var(--violet);
+            color: #FFFFFF;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            background-color: #4A44E0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(88, 82, 242, 0.4);
+        }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+            color: var(--ice);
+        }
+
+        @media (min-width: 768px) {
+            .nav-links { display: flex; }
+            .menu-btn { display: none; }
+        }
+
+        /* Opaque Mobile Drawer */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 20rem;
+            background-color: #171F35;
+            border-left: 1px solid var(--border);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: #171F35;
+        }
+
+        .mobile-menu-body {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            background-color: #171F35;
+            flex: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 7rem 0 4rem;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 7fr 5fr;
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-content {
+                text-align: left;
+            }
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 9999px;
+            background: rgba(88, 82, 242, 0.18);
+            border: 1px solid rgba(124, 120, 255, 0.4);
+            color: #C7C5FF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background-color: #8E8AFF;
+        }
+
+        .hero-title {
+            font-size: clamp(2.35rem, 5vw, 4.25rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #9894FF, #C4C2FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.08rem;
+            color: var(--muted);
+            max-width: 36rem;
+            margin: 0 auto 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-desc {
+                margin-left: 0;
+            }
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        @media (min-width: 1024px) {
+            .btn-group {
+                justify-content: flex-start;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.95rem 1.75rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--violet);
+            color: #FFFFFF;
+            box-shadow: 0 10px 25px rgba(88, 82, 242, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #4A44E0;
+            box-shadow: 0 14px 30px rgba(88, 82, 242, 0.45);
+        }
+
+        .btn-secondary {
+            background-color: var(--navy);
+            color: var(--ice);
+            border: 1px solid rgba(124, 120, 255, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--surface-hover);
+            border-color: var(--violet-bright);
+            box-shadow: 0 10px 25px rgba(88, 82, 242, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--ice);
+            border: 1px solid rgba(124, 120, 255, 0.35);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(88, 82, 242, 0.15);
+            border-color: var(--violet-bright);
+        }
+
+        /* Profile Card */
+        .profile-wrap {
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-card {
+            position: relative;
+            width: 100%;
+            max-width: 21rem;
+            aspect-ratio: 1 / 1;
+            border-radius: 1.25rem;
+            padding: 0.5rem;
+            background: var(--navy);
+            border: 1px solid var(--border);
+            box-shadow: 0 0 40px -5px rgba(88, 82, 242, 0.25);
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .profile-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 0.85rem;
+            overflow: hidden;
+            background: var(--surface);
+            position: relative;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .profile-card:hover .profile-img {
+            transform: scale(1.08);
+        }
+
+        .profile-badge {
+            position: absolute;
+            bottom: 1.25rem;
+            left: 1.25rem;
+            right: 1.25rem;
+            background: rgba(23, 31, 53, 0.94);
+            border: 1px solid rgba(124, 120, 255, 0.35);
+            border-radius: 0.75rem;
+            padding: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .badge-avatar {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.5rem;
+            background: rgba(88, 82, 242, 0.25);
+            color: #C7C5FF;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .badge-name {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .badge-role {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ice);
+        }
+
+        /* Sections */
+        .section {
+            padding: 5.5rem 0;
+        }
+
+        .section-navy {
+            background-color: var(--navy);
+        }
+
+        .section-midnight {
+            background-color: var(--midnight);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 44rem;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-eyebrow {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #A5A2FF;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        /* Cards Grid */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .card {
+            background-color: rgba(31, 41, 67, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.75rem;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--violet-bright);
+        }
+
+        .icon-box {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            background: rgba(88, 82, 242, 0.18);
+            border: 1px solid rgba(124, 120, 255, 0.35);
+            color: #C7C5FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--ice);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .card-footer-tag {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #B4B1FF;
+        }
+
+        /* Reels Grid (Zero-Lag Facade Cards -> Instant Click-to-Load Embed) */
+        .reels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            justify-items: center;
+        }
+
+        .reel-card {
+            width: 100%;
+            max-width: 320px;
+            height: 520px;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: linear-gradient(160deg, #1F2943 0%, #0B1020 100%);
+            border: 1px solid rgba(124, 120, 255, 0.35);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .reel-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--violet-bright);
+        }
+
+        .reel-card.active {
+            padding: 0;
+            background: #FFFFFF;
+        }
+
+        .reel-play-btn {
+            width: 4.25rem;
+            height: 4.25rem;
+            border-radius: 9999px;
+            background: var(--violet);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(88, 82, 242, 0.45);
+            margin-bottom: 1.25rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .reel-card:hover .reel-play-btn {
+            transform: scale(1.08);
+            background-color: #4A44E0;
+        }
+
+        .reel-label {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--ice);
+            margin-bottom: 0.35rem;
+        }
+
+        .reel-hint {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .reel-ext-link {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #B4B1FF;
+            text-decoration: underline;
+        }
+
+        .reel-iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--navy);
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .footer-links a:hover {
+            color: #FFFFFF;
+        }
+
+        .top-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.65rem;
+            background-color: var(--midnight);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ice);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .top-btn:hover {
+            background-color: var(--violet);
+            transform: translateY(-2px);
         }
     </style>
 </head>
-<body class="bg-midnight text-ice antialiased selection:bg-electricViolet selection:text-ice">
+<body>
 
     <!-- Header & Navigation -->
-    <header id="header" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#hero" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-electricViolet to-indigo-700 flex items-center justify-center text-ice font-bold text-xl shadow-lg group-hover:scale-105 transition-transform">
-                    A
-                </div>
-                <div>
-                    <span class="font-bold text-lg tracking-wider text-ice block group-hover:text-electricViolet transition-colors">ABHINAV TP</span>
-                    <span class="text-xs text-electricViolet/80 tracking-widest uppercase block">Digital Marketing & Presenter</span>
-                </div>
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a href="#hero" class="brand">
+                <span class="brand-logo" aria-hidden="true">A</span>
+                <span>
+                    <span class="brand-name">ABHINAV TP</span>
+                    <span class="brand-sub">Digital Marketing &amp; Presenter</span>
+                </span>
             </a>
 
-            <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
-                <a href="#skills" class="text-sm font-medium text-slate-300 hover:text-electricViolet focus:outline-none focus:ring-2 focus:ring-electricViolet rounded transition-colors">Core Skills</a>
-                <a href="#highlights" class="text-sm font-medium text-slate-300 hover:text-electricViolet focus:outline-none focus:ring-2 focus:ring-electricViolet rounded transition-colors">Highlights</a>
-                <a href="#presenting" class="text-sm font-medium text-slate-300 hover:text-electricViolet focus:outline-none focus:ring-2 focus:ring-electricViolet rounded transition-colors">Instagram Reels</a>
-                <a href="#contact" class="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-electricViolet text-ice hover:bg-electricGlow hover:text-slate-950 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-electricGlow transition-all duration-200 shadow-md hover:shadow-lg hover:shadow-electricViolet/40">Get in Touch</a>
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="#skills" class="nav-link">Core Skills</a>
+                <a href="#highlights" class="nav-link">Highlights</a>
+                <a href="#presenting" class="nav-link">Instagram Reels</a>
+                <a href="#contact" class="nav-cta">Get in Touch</a>
             </nav>
 
-            <!-- Mobile Hamburger Button -->
-            <button id="menu-btn" aria-label="Toggle Menu" class="md:hidden text-slate-300 hover:text-electricViolet focus:outline-none p-2 transition-colors">
-                <i class="fa-solid fa-bars text-2xl"></i>
+            <button id="menu-btn" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
-        </div>
-
-        <!-- Mobile Navigation Menu (Slide-in Opaque Drawer) -->
-        <div id="mobile-menu" style="background-color: #171F35;" class="fixed inset-y-0 right-0 w-full max-w-xs bg-[#171F35] opacity-100 border-l border-electricViolet/30 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden z-50 flex flex-col">
-            <div class="flex items-center justify-between p-6 border-b border-white/10 bg-[#171F35]">
-                <span class="font-bold text-lg text-ice">Menu</span>
-                <button id="close-menu-btn" aria-label="Close Menu" class="text-slate-400 hover:text-ice p-2 transition-colors">
-                    <i class="fa-solid fa-xmark text-2xl"></i>
-                </button>
-            </div>
-            <div class="flex flex-col p-6 gap-6 text-lg bg-[#171F35] flex-1">
-                <a href="#skills" class="mobile-link text-slate-300 hover:text-electricViolet transition-colors">Core Skills</a>
-                <a href="#highlights" class="mobile-link text-slate-300 hover:text-electricViolet transition-colors">Highlights</a>
-                <a href="#presenting" class="mobile-link text-slate-300 hover:text-electricViolet transition-colors">Instagram Reels</a>
-                <a href="#contact" class="mobile-link text-slate-300 hover:text-electricViolet transition-colors">Contact</a>
-                <div class="pt-6 border-t border-white/10">
-                    <a href="#contact" class="mobile-link block text-center py-3 rounded-xl bg-electricViolet text-ice font-bold hover:bg-electricGlow hover:text-slate-950 hover:-translate-y-0.5 transition-all duration-200 shadow-md hover:shadow-lg hover:shadow-electricViolet/30">Get in Touch</a>
-                </div>
-            </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
-        <!-- Background Lighting Effects -->
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-electricViolet/10 rounded-full blur-[140px] pointer-events-none"></div>
-        <div class="absolute bottom-10 right-10 w-96 h-96 bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <!-- Opaque Mobile Navigation Drawer -->
+    <aside id="mobile-menu" class="mobile-menu" aria-label="Mobile Navigation" aria-hidden="true">
+        <div class="mobile-menu-header">
+            <span style="font-weight:700; font-size:1.1rem;">Menu</span>
+            <button id="close-menu-btn" aria-label="Close navigation menu" style="padding:0.4rem;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <nav class="mobile-menu-body">
+            <a href="#skills" class="mobile-link nav-link">Core Skills</a>
+            <a href="#highlights" class="mobile-link nav-link">Highlights</a>
+            <a href="#presenting" class="mobile-link nav-link">Instagram Reels</a>
+            <a href="#contact" class="mobile-link nav-link">Contact</a>
+            <a href="#contact" class="mobile-link btn btn-primary" style="margin-top:1rem;">Get in Touch</a>
+        </nav>
+    </aside>
 
-        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-            <!-- Left Info Content -->
-            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-electricViolet/10 border border-electricViolet/30 text-electricViolet text-xs font-semibold tracking-wider uppercase">
-                    <span class="w-2 h-2 rounded-full bg-electricViolet animate-pulse"></span>
-                    Available for Projects & Collaborations
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="status-pill">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Available for Projects &amp; Collaborations
+                    </div>
+                    <h1 class="hero-title">
+                        Building Brands with <br>
+                        <span class="gradient-text">Search &amp; Content</span> <br>
+                        Camera Presence.
+                    </h1>
+                    <p class="hero-desc">
+                        Digital Marketing Executive &amp; On-Camera Host. I focus on SEO, social media content, and engaging video presenting, with basic familiarity in Google and Meta ads and ad creative support.
+                    </p>
+                    <div class="btn-group">
+                        <a href="#presenting" class="btn btn-primary">
+                            Watch Instagram Reels
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                        <a href="./Abhinav-TP-CV.pdf" download="Abhinav-TP-CV.pdf" class="btn btn-secondary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Download CV
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            Get in Touch
+                        </a>
+                    </div>
                 </div>
-                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-ice leading-[1.1]">
-                    Building Brands with <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-electricViolet via-indigo-400 to-electricGlow">Search & Content</span> <br>
-                    Camera Presence.
-                </h1>
-                <p class="text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                    Digital Marketing Executive & On-Camera Host. I focus on SEO, social media content, and engaging video presenting, with basic familiarity in Google and Meta ads and ad creative support.
-                </p>
-                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
-                    <a href="#presenting" class="px-8 py-4 rounded-xl bg-electricViolet text-ice font-bold hover:bg-electricGlow hover:text-slate-950 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-electricViolet/25 hover:shadow-xl hover:shadow-electricViolet/40 flex items-center gap-3 group">
-                        Watch Instagram Reels
-                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform duration-200"></i>
+
+                <!-- Square Profile Card -->
+                <div class="profile-wrap">
+                    <div class="profile-card">
+                        <div class="profile-inner">
+                            <img
+                                src="./abhinav-profile.webp"
+                                alt="Abhinav TP — Digital Marketing Executive and Social Media Presenter"
+                                width="400"
+                                height="400"
+                                fetchpriority="high"
+                                decoding="async"
+                                class="profile-img"
+                            >
+                        </div>
+                        <div class="profile-badge">
+                            <div class="badge-avatar" aria-hidden="true">AT</div>
+                            <div>
+                                <span class="badge-name">Abhinav TP</span>
+                                <span class="badge-role">Digital Marketing &amp; Presenter</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Skills Section -->
+        <section id="skills" class="section section-navy">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Capabilities</span>
+                    <h2 class="section-title">Skills Built for Digital Content &amp; Search</h2>
+                    <p class="section-subtitle">Practical day-to-day execution across search visibility, short-form video hosting, social media, and ad creative support.</p>
+                </div>
+
+                <div class="grid-4">
+                    <article class="card">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </div>
+                        <h3>SEO &amp; Content</h3>
+                        <p>On-page optimization, keyword research, structured content writing, blog articles, and schema markup basics.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        </div>
+                        <h3>Social Presenter &amp; SMM</h3>
+                        <p>On-camera presenting, short-form reel scripting, social media updates, and brand storytelling.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+                        </div>
+                        <h3>Google Ads (Basics)</h3>
+                        <p>Basic familiarity with Google Ads concepts, search terms, and assisting with ad copy and creative ideas.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </div>
+                        <h3>Meta Ads (Basics)</h3>
+                        <p>Basic familiarity with Instagram and Facebook ad fundamentals and helping create visual and video ad creatives.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlights Section -->
+        <section id="highlights" class="section section-midnight">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Work &amp; Execution</span>
+                    <h2 class="section-title">Key Areas of Work</h2>
+                    <p class="section-subtitle">Clear, structured deliverables across search content, ad creative assistance, and on-camera reels.</p>
+                </div>
+
+                <div class="grid-3">
+                    <article class="card">
+                        <span class="section-eyebrow">Search &amp; Content</span>
+                        <h3>SEO Articles &amp; Page Structure</h3>
+                        <p>Writing structured, search-friendly articles, organizing headings and metadata, and implementing schema markups.</p>
+                        <div class="card-footer-tag">Organic Search &amp; Content</div>
+                    </article>
+
+                    <article class="card">
+                        <span class="section-eyebrow">Creative Assistance</span>
+                        <h3>Ad Creatives &amp; Basic Ad Support</h3>
+                        <p>Assisting teams with ad visuals, reel concepts, and basic familiarity with Google and Meta ad formats.</p>
+                        <div class="card-footer-tag">Creatives &amp; Fundamentals</div>
+                    </article>
+
+                    <article class="card">
+                        <span class="section-eyebrow">On-Camera &amp; Social</span>
+                        <h3>Presenter-Led Reels &amp; Shorts</h3>
+                        <p>Scripting, hosting, and presenting short-form videos for Instagram and social channels with clear delivery.</p>
+                        <div class="card-footer-tag">Video Hosting &amp; Social Media</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Presenting Showreel Section (19 Reels in Order) -->
+        <section id="presenting" class="section section-navy">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">On-Camera Presence</span>
+                    <h2 class="section-title">Social Media Presenter Reels</h2>
+                    <p class="section-subtitle">Select any Reel below to load and play the Instagram embed right on the page, or open it directly on Instagram.</p>
+                </div>
+
+                <div id="reelsGrid" class="reels-grid"></div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section section-midnight">
+            <div class="container" style="text-align:center; max-width:56rem;">
+                <span class="section-eyebrow">Connect</span>
+                <h2 class="section-title">Ready to Grow Your Brand Reach?</h2>
+                <p class="section-subtitle" style="margin-bottom:2.5rem;">Available for marketing roles, SEO and content projects, and video presenting collaborations.</p>
+
+                <div class="btn-group" style="justify-content:center;">
+                    <a href="mailto:abhinavtp613@gmail.com" class="btn btn-primary">
+                        Email Me Directly
                     </a>
-                    <a href="Abhinav-TP-CV.pdf" download="Abhinav-TP-CV.pdf" class="px-8 py-4 rounded-xl glass-card border border-electricViolet/40 text-ice font-semibold hover:bg-electricViolet/20 hover:border-electricViolet hover:-translate-y-0.5 hover:shadow-lg hover:shadow-electricViolet/20 transition-all duration-200 flex items-center gap-2.5 group">
-                        <i class="fa-solid fa-download text-electricViolet group-hover:translate-y-0.5 transition-transform duration-200"></i>
+                    <a href="./Abhinav-TP-CV.pdf" download="Abhinav-TP-CV.pdf" class="btn btn-secondary">
                         Download CV
                     </a>
-                    <a href="#contact" class="px-8 py-4 rounded-xl border border-electricViolet/30 text-ice font-semibold hover:bg-electricViolet/15 hover:border-electricViolet/70 hover:-translate-y-0.5 transition-all duration-200">
-                        Get in Touch
+                    <a href="https://www.linkedin.com/in/abhinav-tp-512961397/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        LinkedIn
+                    </a>
+                    <a href="https://www.instagram.com/_abhin_a_v__/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        Instagram
                     </a>
                 </div>
             </div>
+        </section>
+    </main>
 
-            <!-- Right Compact Square Profile Card (Hover Zoom + Badge) -->
-            <div class="lg:col-span-5 flex justify-center">
-                <div class="relative w-72 sm:w-80 aspect-square rounded-2xl overflow-hidden glass-card cinematic-glow p-2 group cursor-zoom-in">
-                    <div class="absolute inset-0 bg-gradient-to-t from-midnight via-transparent to-transparent opacity-60 z-10 pointer-events-none"></div>
-                    <div class="w-full h-full rounded-xl bg-gradient-to-br from-navy to-surface flex flex-col items-center justify-center relative overflow-hidden">
-                        <img
-                            src="abhinav-profile.webp"
-                            alt="Abhinav TP"
-                            width="400"
-                            height="400"
-                            fetchpriority="high"
-                            class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500 ease-out"
-                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                        >
-                        <div class="absolute inset-0 flex-col items-center justify-center p-6 text-center" style="display: none;">
-                            <i class="fa-solid fa-user text-6xl text-electricViolet/40 mb-3"></i>
-                            <span class="text-slate-300 text-sm font-semibold">Abhinav TP</span>
-                            <span class="text-xs text-electricViolet mt-1">Abhinav Profile image .webp</span>
-                        </div>
-                    </div>
-                    <div class="absolute bottom-5 left-5 right-5 z-20 bg-navy/90 backdrop-blur-md p-3.5 rounded-xl border border-electricViolet/30 flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-lg bg-electricViolet/20 flex items-center justify-center text-electricViolet font-bold text-sm flex-shrink-0">
-                            AT
-                        </div>
-                        <div class="text-left min-w-0">
-                            <span class="text-xs text-slate-400 block">Abhinav TP</span>
-                            <span class="text-sm font-semibold text-ice block truncate">Digital Marketing & Presenter</span>
-                        </div>
-                    </div>
-                </div>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="brand">
+                <span class="brand-logo" style="width:2rem; height:2rem; font-size:0.9rem;" aria-hidden="true">A</span>
+                <span style="font-size:0.9rem; font-weight:600;">&copy; 2026 Abhinav TP. All rights reserved.</span>
             </div>
+            <nav class="footer-links" aria-label="Footer Navigation">
+                <a href="#skills">Core Skills</a>
+                <a href="#highlights">Highlights</a>
+                <a href="#presenting">Instagram Reels</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button id="back-to-top" class="top-btn" aria-label="Back to top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
         </div>
-    </section>
+    </footer>
 
-    <!-- Core Skills Section -->
-    <section id="skills" class="py-24 bg-navy relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <span class="text-electricViolet font-semibold text-xs tracking-widest uppercase">Capabilities</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-ice tracking-tight">Skills Built for Digital Content & Search</h2>
-                <p class="text-slate-300 text-base">Practical day-to-day execution across search visibility, short-form video hosting, social media, and ad creative support.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="glass-card p-7 rounded-2xl relative group hover:-translate-y-1 transition-all duration-300">
-                    <div class="w-12 h-12 rounded-xl bg-electricViolet/10 border border-electricViolet/30 flex items-center justify-center text-electricViolet text-xl mb-5 group-hover:bg-electricViolet group-hover:text-ice transition-colors">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-ice mb-2">SEO & Content</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        On-page optimization, keyword research, structured content writing, blog articles, and schema markup basics.
-                    </p>
-                </div>
-
-                <div class="glass-card p-7 rounded-2xl relative group hover:-translate-y-1 transition-all duration-300">
-                    <div class="w-12 h-12 rounded-xl bg-electricViolet/10 border border-electricViolet/30 flex items-center justify-center text-electricViolet text-xl mb-5 group-hover:bg-electricViolet group-hover:text-ice transition-colors">
-                        <i class="fa-solid fa-microphone"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-ice mb-2">Social Presenter & SMM</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        On-camera presenting, short-form reel scripting, social media updates, and brand storytelling.
-                    </p>
-                </div>
-
-                <div class="glass-card p-7 rounded-2xl relative group hover:-translate-y-1 transition-all duration-300">
-                    <div class="w-12 h-12 rounded-xl bg-electricViolet/10 border border-electricViolet/30 flex items-center justify-center text-electricViolet text-xl mb-5 group-hover:bg-electricViolet group-hover:text-ice transition-colors">
-                        <i class="fa-solid fa-lightbulb"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-ice mb-2">Google Ads (Basics)</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        Basic familiarity with Google Ads concepts, search terms, and assisting with ad copy and creative ideas.
-                    </p>
-                </div>
-
-                <div class="glass-card p-7 rounded-2xl relative group hover:-translate-y-1 transition-all duration-300">
-                    <div class="w-12 h-12 rounded-xl bg-electricViolet/10 border border-electricViolet/30 flex items-center justify-center text-electricViolet text-xl mb-5 group-hover:bg-electricViolet group-hover:text-ice transition-colors">
-                        <i class="fa-solid fa-palette"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-ice mb-2">Meta Ads (Basics)</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        Basic familiarity with Instagram and Facebook ad fundamentals and helping create visual and video ad creatives.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Highlights / Key Areas of Work -->
-    <section id="highlights" class="py-24 bg-midnight relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <span class="text-electricViolet font-semibold text-xs tracking-widest uppercase">Work & Execution</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-ice tracking-tight">Key Areas of Work</h2>
-                <p class="text-slate-300 text-base">Clear, structured deliverables across search content, ad creative assistance, and on-camera reels.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-electricViolet block mb-2">Search & Content</span>
-                        <h3 class="text-xl font-bold text-ice mb-3">SEO Articles & Page Structure</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Writing structured, search-friendly articles, organizing headings and metadata, and implementing schema markups.
-                        </p>
-                    </div>
-                    <div class="pt-5 mt-5 border-t border-white/10 text-xs font-semibold text-electricGlow">
-                        Organic Search & Content
-                    </div>
-                </div>
-
-                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-electricViolet block mb-2">Creative Assistance</span>
-                        <h3 class="text-xl font-bold text-ice mb-3">Ad Creatives & Basic Ad Support</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Assisting teams with ad visuals, reel concepts, and basic familiarity with Google and Meta ad formats.
-                        </p>
-                    </div>
-                    <div class="pt-5 mt-5 border-t border-white/10 text-xs font-semibold text-electricGlow">
-                        Creatives & Fundamentals
-                    </div>
-                </div>
-
-                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-electricViolet block mb-2">On-Camera & Social</span>
-                        <h3 class="text-xl font-bold text-ice mb-3">Presenter-Led Reels & Shorts</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Scripting, hosting, and presenting short-form videos for Instagram and social channels with clear delivery.
-                        </p>
-                    </div>
-                    <div class="pt-5 mt-5 border-t border-white/10 text-xs font-semibold text-electricGlow">
-                        Video Hosting & Social Media
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Presenting Showreel Section (19 Default Instagram Embeds in Order) -->
-    <section id="presenting" class="py-24 bg-navy relative">
-        <div class="max-w-7xl mx-auto px-6 text-center">
-            <span class="text-electricViolet font-semibold text-xs tracking-widest uppercase">On-Camera Presence</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-ice tracking-tight mt-2 mb-4">Social Media Presenter Reels</h2>
-            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-12">
-                Click the play button on any Reel below to watch directly on the page or open on Instagram.
-            </p>
-
-            <!-- Responsive Grid (Renders all 19 default Instagram embeds below) -->
-            <div id="reelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 justify-items-center">
-            </div>
-        </div>
-    </section>
-
-    <!-- Default Instagram Embeds Script (19 Reels in Order, Lazy Loaded) -->
     <script>
+        // Mobile Drawer Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function setMenuOpen(isOpen) {
+            mobileMenu.classList.toggle('open', isOpen);
+            mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        menuBtn.addEventListener('click', () => setMenuOpen(true));
+        closeMenuBtn.addEventListener('click', () => setMenuOpen(false));
+        mobileLinks.forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+
+        // Back to top
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 19 Instagram Reels (Exact Order, Zero Third-Party Blocking Until Played)
         const instagramReels = [
             { shortcode: "DfR0zd8Dksj", title: "Presenter Reel #01" },
             { shortcode: "DfKC5LjHxsC", title: "Presenter Reel #02" },
@@ -373,101 +996,36 @@
 
         instagramReels.forEach((reel) => {
             const card = document.createElement('div');
-            card.className = "w-full max-w-[320px] h-[520px] rounded-2xl overflow-hidden glass-card border-2 border-electricViolet/30 hover:border-electricViolet bg-white shadow-2xl shadow-electricViolet/15 transition-all";
+            card.className = 'reel-card';
 
-            card.innerHTML = `
-                <iframe
-                    src="https://www.instagram.com/reel/${reel.shortcode}/embed/"
-                    title="${reel.title}"
-                    loading="lazy"
-                    class="w-full h-full border-0"
-                    allowtransparency="true"
-                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                ></iframe>
-            `;
+            const playBtn = document.createElement('button');
+            playBtn.type = 'button';
+            playBtn.className = 'reel-play-btn';
+            playBtn.setAttribute('aria-label', `Load and play ${reel.title}`);
+            playBtn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
 
+            const label = document.createElement('div');
+            label.className = 'reel-label';
+            label.textContent = reel.title;
+
+            const hint = document.createElement('div');
+            hint.className = 'reel-hint';
+            hint.textContent = 'Click to load Instagram Reel';
+
+            const extLink = document.createElement('a');
+            extLink.href = `https://www.instagram.com/reel/${reel.shortcode}/`;
+            extLink.target = '_blank';
+            extLink.rel = 'noopener noreferrer';
+            extLink.className = 'reel-ext-link';
+            extLink.textContent = 'Open on Instagram';
+
+            playBtn.addEventListener('click', () => {
+                card.classList.add('active');
+                card.innerHTML = `<iframe src="https://www.instagram.com/reel/${reel.shortcode}/embed/" title="${reel.title}" class="reel-iframe" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
+            });
+
+            card.append(playBtn, label, hint, extLink);
             reelsGrid.appendChild(card);
-        });
-    </script>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 bg-midnight relative">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <span class="text-electricViolet font-semibold text-xs tracking-widest uppercase">Connect</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-ice tracking-tight mt-2 mb-4">Ready to Grow Your Brand Reach?</h2>
-            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-10">
-                Available for marketing roles, SEO and content projects, and video presenting collaborations.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="mailto:abhinavtp613@gmail.com" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-electricViolet to-indigo-600 text-ice font-bold hover:from-electricGlow hover:to-electricViolet hover:text-slate-950 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-electricViolet/25 hover:shadow-xl hover:shadow-electricViolet/40 flex items-center justify-center gap-2.5">
-                    <i class="fa-solid fa-envelope"></i>
-                    Email Me Directly
-                </a>
-
-                <a href="Abhinav-TP-CV.pdf" download="Abhinav-TP-CV.pdf" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-ice font-semibold hover:bg-surfaceHover hover:border-electricViolet hover:-translate-y-0.5 hover:shadow-lg hover:shadow-electricViolet/20 transition-all duration-200 flex items-center justify-center gap-2.5">
-                    <i class="fa-solid fa-download text-electricViolet"></i>
-                    Download CV
-                </a>
-
-                <a href="https://www.linkedin.com/in/abhinav-tp-512961397/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-ice font-semibold hover:bg-surfaceHover hover:border-electricViolet hover:-translate-y-0.5 hover:shadow-lg hover:shadow-electricViolet/20 transition-all duration-200 flex items-center justify-center gap-2.5">
-                    <i class="fa-brands fa-linkedin-in text-electricViolet"></i>
-                    LinkedIn
-                </a>
-
-                <a href="https://www.instagram.com/_abhin_a_v__/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-ice font-semibold hover:bg-surfaceHover hover:border-electricViolet hover:-translate-y-0.5 hover:shadow-lg hover:shadow-electricViolet/20 transition-all duration-200 flex items-center justify-center gap-2.5">
-                    <i class="fa-brands fa-instagram text-electricViolet"></i>
-                    Instagram
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-navy border-t border-electricViolet/15 py-10 relative">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-electricViolet flex items-center justify-center text-ice font-bold text-sm">
-                    A
-                </div>
-                <span class="text-sm font-semibold text-ice"> © 2026 Abhinav TP . All rights reserved.</span>
-            </div>
-            <div class="flex items-center gap-6 text-sm text-slate-400">
-                <a href="#skills" class="hover:text-electricViolet transition-colors">Core Skills</a>
-                <a href="#highlights" class="hover:text-electricViolet transition-colors">Highlights</a>
-                <a href="#presenting" class="hover:text-electricViolet transition-colors">Instagram Reels</a>
-                <a href="#contact" class="hover:text-electricViolet transition-colors">Contact</a>
-            </div>
-            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top" class="w-10 h-10 rounded-xl bg-midnight border border-white/5 flex items-center justify-center text-slate-300 hover:text-ice hover:bg-electricViolet hover:-translate-y-0.5 transition-all duration-200">
-                <i class="fa-solid fa-arrow-up"></i>
-            </button>
-        </div>
-    </footer>
-
-    <!-- Vanilla JavaScript for Interactive UI -->
-    <script>
-        const menuBtn = document.getElementById('menu-btn');
-        const closeMenuBtn = document.getElementById('close-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        function toggleMenu() {
-            mobileMenu.classList.toggle('translate-x-full');
-        }
-
-        menuBtn.addEventListener('click', toggleMenu);
-        closeMenuBtn.addEventListener('click', toggleMenu);
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', toggleMenu);
-        });
-
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 40) {
-                header.classList.add('shadow-xl', 'border-electricViolet/30');
-            } else {
-                header.classList.remove('shadow-xl');
-            }
         });
     </script>
 </body>
