@@ -58,10 +58,12 @@
         }
     </script>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts & Embed Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://www.instagram.com" crossorigin>
+    <link rel="preconnect" href="https://static.cdninstagram.com" crossorigin>
 
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -124,30 +126,30 @@
                 <a href="#skills" class="text-sm font-medium text-slate-300 hover:text-electricViolet focus:outline-none focus:ring-2 focus:ring-electricViolet rounded transition-colors">Core Skills</a>
                 <a href="#highlights" class="text-sm font-medium text-slate-300 hover:text-electricViolet focus:outline-none focus:ring-2 focus:ring-electricViolet rounded transition-colors">Highlights</a>
                 <a href="#presenting" class="text-sm font-medium text-slate-300 hover:text-electricViolet focus:outline-none focus:ring-2 focus:ring-electricViolet rounded transition-colors">Instagram Reels</a>
-                <a href="#contact" class="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-electricViolet text-ice hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-electricGlow transition-all shadow-md hover:shadow-electricViolet/25">Get in Touch</a>
+                <a href="#contact" class="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-electricViolet text-ice hover:bg-electricGlow hover:text-slate-950 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-electricGlow transition-all duration-200 shadow-md hover:shadow-lg hover:shadow-electricViolet/40">Get in Touch</a>
             </nav>
 
             <!-- Mobile Hamburger Button -->
-            <button id="menu-btn" aria-label="Toggle Menu" class="md:hidden text-slate-300 hover:text-electricViolet focus:outline-none p-2">
+            <button id="menu-btn" aria-label="Toggle Menu" class="md:hidden text-slate-300 hover:text-electricViolet focus:outline-none p-2 transition-colors">
                 <i class="fa-solid fa-bars text-2xl"></i>
             </button>
         </div>
 
-        <!-- Mobile Navigation Menu (Slide-in) -->
-        <div id="mobile-menu" class="fixed inset-y-0 right-0 w-full max-w-xs bg-navy border-l border-electricViolet/20 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden z-50 flex flex-col">
-            <div class="flex items-center justify-between p-6 border-b border-white/10">
+        <!-- Mobile Navigation Menu (Slide-in Opaque Drawer) -->
+        <div id="mobile-menu" style="background-color: #171F35;" class="fixed inset-y-0 right-0 w-full max-w-xs bg-[#171F35] opacity-100 border-l border-electricViolet/30 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden z-50 flex flex-col">
+            <div class="flex items-center justify-between p-6 border-b border-white/10 bg-[#171F35]">
                 <span class="font-bold text-lg text-ice">Menu</span>
-                <button id="close-menu-btn" aria-label="Close Menu" class="text-slate-400 hover:text-ice p-2">
+                <button id="close-menu-btn" aria-label="Close Menu" class="text-slate-400 hover:text-ice p-2 transition-colors">
                     <i class="fa-solid fa-xmark text-2xl"></i>
                 </button>
             </div>
-            <div class="flex flex-col p-6 gap-6 text-lg">
+            <div class="flex flex-col p-6 gap-6 text-lg bg-[#171F35] flex-1">
                 <a href="#skills" class="mobile-link text-slate-300 hover:text-electricViolet transition-colors">Core Skills</a>
                 <a href="#highlights" class="mobile-link text-slate-300 hover:text-electricViolet transition-colors">Highlights</a>
                 <a href="#presenting" class="mobile-link text-slate-300 hover:text-electricViolet transition-colors">Instagram Reels</a>
                 <a href="#contact" class="mobile-link text-slate-300 hover:text-electricViolet transition-colors">Contact</a>
                 <div class="pt-6 border-t border-white/10">
-                    <a href="#contact" class="mobile-link block text-center py-3 rounded-xl bg-electricViolet text-ice font-bold">Get in Touch</a>
+                    <a href="#contact" class="mobile-link block text-center py-3 rounded-xl bg-electricViolet text-ice font-bold hover:bg-electricGlow hover:text-slate-950 hover:-translate-y-0.5 transition-all duration-200 shadow-md hover:shadow-lg hover:shadow-electricViolet/30">Get in Touch</a>
                 </div>
             </div>
         </div>
@@ -175,11 +177,15 @@
                     Digital Marketing Executive & On-Camera Host. I focus on SEO, social media content, and engaging video presenting, with basic familiarity in Google and Meta ads and ad creative support.
                 </p>
                 <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
-                    <a href="#presenting" class="px-8 py-4 rounded-xl bg-electricViolet text-ice font-bold hover:bg-indigo-600 transition-all shadow-lg shadow-electricViolet/25 flex items-center gap-3 group">
+                    <a href="#presenting" class="px-8 py-4 rounded-xl bg-electricViolet text-ice font-bold hover:bg-electricGlow hover:text-slate-950 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-electricViolet/25 hover:shadow-xl hover:shadow-electricViolet/40 flex items-center gap-3 group">
                         Watch Instagram Reels
-                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform duration-200"></i>
                     </a>
-                    <a href="#contact" class="px-8 py-4 rounded-xl border border-electricViolet/30 text-ice font-semibold hover:bg-electricViolet/10 transition-all">
+                    <a href="Abhinav-TP-CV.pdf" download="Abhinav-TP-CV.pdf" class="px-8 py-4 rounded-xl glass-card border border-electricViolet/40 text-ice font-semibold hover:bg-electricViolet/20 hover:border-electricViolet hover:-translate-y-0.5 hover:shadow-lg hover:shadow-electricViolet/20 transition-all duration-200 flex items-center gap-2.5 group">
+                        <i class="fa-solid fa-download text-electricViolet group-hover:translate-y-0.5 transition-transform duration-200"></i>
+                        Download CV
+                    </a>
+                    <a href="#contact" class="px-8 py-4 rounded-xl border border-electricViolet/30 text-ice font-semibold hover:bg-electricViolet/15 hover:border-electricViolet/70 hover:-translate-y-0.5 transition-all duration-200">
                         Get in Touch
                     </a>
                 </div>
@@ -191,15 +197,18 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-midnight via-transparent to-transparent opacity-60 z-10 pointer-events-none"></div>
                     <div class="w-full h-full rounded-xl bg-gradient-to-br from-navy to-surface flex flex-col items-center justify-center relative overflow-hidden">
                         <img
-                            src="Abhinav Profile image .jpg"
+                            src="Abhinav Profile image .webp"
                             alt="Abhinav TP"
+                            width="400"
+                            height="400"
+                            fetchpriority="high"
                             class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500 ease-out"
                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                         >
                         <div class="absolute inset-0 flex-col items-center justify-center p-6 text-center" style="display: none;">
                             <i class="fa-solid fa-user text-6xl text-electricViolet/40 mb-3"></i>
                             <span class="text-slate-300 text-sm font-semibold">Abhinav TP</span>
-                            <span class="text-xs text-electricViolet mt-1">abhinav-profile.jpg</span>
+                            <span class="text-xs text-electricViolet mt-1">Abhinav Profile image .webp</span>
                         </div>
                     </div>
                     <div class="absolute bottom-5 left-5 right-5 z-20 bg-navy/90 backdrop-blur-md p-3.5 rounded-xl border border-electricViolet/30 flex items-center gap-3">
@@ -336,7 +345,7 @@
         </div>
     </section>
 
-    <!-- Default Instagram Embeds Script (19 Reels in Order) -->
+    <!-- Default Instagram Embeds Script (19 Reels in Order, Lazy Loaded) -->
     <script>
         const instagramReels = [
             { shortcode: "DfR0zd8Dksj", title: "Presenter Reel #01" },
@@ -370,6 +379,7 @@
                 <iframe
                     src="https://www.instagram.com/reel/${reel.shortcode}/embed/"
                     title="${reel.title}"
+                    loading="lazy"
                     class="w-full h-full border-0"
                     allowtransparency="true"
                     allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
@@ -390,17 +400,22 @@
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="mailto:abhinavtp613@gmail.com" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-electricViolet to-indigo-600 text-ice font-bold hover:from-indigo-600 hover:to-electricViolet transition-all shadow-lg shadow-electricViolet/25 flex items-center justify-center gap-2.5">
+                <a href="mailto:abhinavtp613@gmail.com" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-electricViolet to-indigo-600 text-ice font-bold hover:from-electricGlow hover:to-electricViolet hover:text-slate-950 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-electricViolet/25 hover:shadow-xl hover:shadow-electricViolet/40 flex items-center justify-center gap-2.5">
                     <i class="fa-solid fa-envelope"></i>
                     Email Me Directly
                 </a>
 
-                <a href="https://www.linkedin.com/in/abhinav-tp-512961397/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-ice font-semibold hover:bg-surface transition-all flex items-center justify-center gap-2.5">
+                <a href="Abhinav-TP-CV.pdf" download="Abhinav-TP-CV.pdf" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-ice font-semibold hover:bg-surfaceHover hover:border-electricViolet hover:-translate-y-0.5 hover:shadow-lg hover:shadow-electricViolet/20 transition-all duration-200 flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-download text-electricViolet"></i>
+                    Download CV
+                </a>
+
+                <a href="https://www.linkedin.com/in/abhinav-tp-512961397/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-ice font-semibold hover:bg-surfaceHover hover:border-electricViolet hover:-translate-y-0.5 hover:shadow-lg hover:shadow-electricViolet/20 transition-all duration-200 flex items-center justify-center gap-2.5">
                     <i class="fa-brands fa-linkedin-in text-electricViolet"></i>
                     LinkedIn
                 </a>
 
-                <a href="https://www.instagram.com/_abhin_a_v__/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-ice font-semibold hover:bg-surface transition-all flex items-center justify-center gap-2.5">
+                <a href="https://www.instagram.com/_abhin_a_v__/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-ice font-semibold hover:bg-surfaceHover hover:border-electricViolet hover:-translate-y-0.5 hover:shadow-lg hover:shadow-electricViolet/20 transition-all duration-200 flex items-center justify-center gap-2.5">
                     <i class="fa-brands fa-instagram text-electricViolet"></i>
                     Instagram
                 </a>
@@ -415,7 +430,7 @@
                 <div class="w-8 h-8 rounded-lg bg-electricViolet flex items-center justify-center text-ice font-bold text-sm">
                     A
                 </div>
-                <span class="text-sm font-semibold text-ice">© 2026 Abhinav TP. All rights reserved.</span>
+                <span class="text-sm font-semibold text-ice"> © 2026 Abhinav TP . All rights reserved.</span>
             </div>
             <div class="flex items-center gap-6 text-sm text-slate-400">
                 <a href="#skills" class="hover:text-electricViolet transition-colors">Core Skills</a>
@@ -423,7 +438,7 @@
                 <a href="#presenting" class="hover:text-electricViolet transition-colors">Instagram Reels</a>
                 <a href="#contact" class="hover:text-electricViolet transition-colors">Contact</a>
             </div>
-            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top" class="w-10 h-10 rounded-xl bg-midnight border border-white/5 flex items-center justify-center text-slate-300 hover:text-ice hover:bg-electricViolet transition-all">
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top" class="w-10 h-10 rounded-xl bg-midnight border border-white/5 flex items-center justify-center text-slate-300 hover:text-ice hover:bg-electricViolet hover:-translate-y-0.5 transition-all duration-200">
                 <i class="fa-solid fa-arrow-up"></i>
             </button>
         </div>
