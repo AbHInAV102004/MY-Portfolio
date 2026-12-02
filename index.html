@@ -3,25 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abhinav TP — Digital Marketing Executive & Social Media Presenter</title>
+    <title>Abhinav TP — Digital Marketing Executive &amp; Social Media Presenter</title>
     <meta name="description" content="Portfolio of Abhinav TP, Digital Marketing Executive and Social Media Presenter specializing in SEO, social media content, and on-camera presenting, with basic familiarity in Google and Meta ads and ad creative support.">
     <meta name="keywords" content="Abhinav TP, Digital Marketing Executive, Social Media Presenter, SEO, Content Creation, Instagram Reels">
     <meta name="author" content="Abhinav TP">
-    <meta name="theme-color" content="#0B1020">
 
     <!-- Open Graph / SEO Meta Tags -->
-    <meta property="og:title" content="Abhinav TP — Digital Marketing Executive & Social Media Presenter">
-    <meta property="og:description" content="Digital Marketing Executive & On-Camera Host focusing on SEO, social media content, and video presenting.">
+    <meta property="og:title" content="Abhinav TP — Digital Marketing Executive &amp; Social Media Presenter">
+    <meta property="og:description" content="Digital Marketing Executive &amp; On-Camera Host focusing on SEO, social media content, and video presenting.">
     <meta property="og:type" content="website">
 
-    <!-- Preload Hero Image for Instant LCP -->
-    <link rel="preload" as="image" href="./abhinav-profile.webp" fetchpriority="high">
+    <!-- Preload LCP Hero Image -->
+    <link rel="preload" as="image" href="abhinav-profile.webp" fetchpriority="high">
 
-    <!-- Non-Blocking Google Fonts -->
+    <!-- Non-Blocking Google Font (Outfit only, used weights only) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap"></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    </noscript>
 
     <!-- Structured Data (JSON-LD) for SEO -->
     <script type="application/ld+json">
@@ -45,6 +47,7 @@
     }
     </script>
 
+    <!-- Critical Self-Contained CSS (Replaces Render-Blocking Tailwind CDN & FontAwesome) -->
     <style>
         :root {
             --midnight: #0B1020;
@@ -52,714 +55,485 @@
             --surface: #1F2943;
             --surface-hover: #2A3656;
             --ice: #E8EEFF;
-            --muted: #B8C4E0;
-            --violet: #5852F2;
-            --violet-bright: #7C78FF;
-            --border: rgba(124, 120, 255, 0.25);
+            --white: #FFFFFF;
+            --slate-300: #CBD5E1;
+            --slate-400: #94A3B8;
+            --accent-bg: #4F46E5;       /* 6.3:1 contrast with #FFFFFF (WCAG AA) */
+            --accent-bg-hover: #6366F1;
+            --accent-text: #A5A2FF;     /* 6.6:1+ contrast on #171F35 & #0B1020 */
+            --violet-glow: #6965FF;
         }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            background-color: var(--midnight);
-            color: var(--ice);
-            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
             background-color: var(--midnight);
             color: var(--ice);
-            overflow-x: hidden;
+            font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
+        ::selection { background: var(--accent-bg); color: var(--white); }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; background: none; border: none; cursor: pointer; color: inherit; }
+        img { display: block; max-width: 100%; }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font: inherit;
-            color: inherit;
-            background: none;
-            border: none;
-            cursor: pointer;
-        }
-
-        :focus-visible {
-            outline: 2px solid var(--violet-bright);
+        /* Focus accessibility */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--accent-text);
             outline-offset: 3px;
+            border-radius: 6px;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--midnight); }
+        ::-webkit-scrollbar-thumb { background: var(--navy); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-bg); }
 
-        /* Header & Navigation */
+        /* Utilities */
+        .container { max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; width: 100%; }
+        .container-sm { max-width: 56rem; margin: 0 auto; padding: 0 1.5rem; width: 100%; }
+        .glass-card {
+            background: rgba(23, 31, 53, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(105, 101, 255, 0.22);
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+        .glass-card:hover { border-color: rgba(165, 162, 255, 0.55); }
+        .icon { width: 1.15em; height: 1.15em; display: inline-block; flex-shrink: 0; fill: currentColor; }
+
+        /* Header */
         .site-header {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             z-index: 50;
-            height: 5rem;
-            background: rgba(23, 31, 53, 0.92);
+            background: rgba(23, 31, 53, 0.88);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid rgba(105, 101, 255, 0.18);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
         }
-
-        .nav-inner {
-            height: 100%;
+        .site-header.scrolled {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            border-bottom-color: rgba(165, 162, 255, 0.35);
+        }
+        .header-inner {
+            height: 5rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .brand-logo {
-            width: 2.5rem;
-            height: 2.5rem;
+        .brand { display: flex; align-items: center; gap: 0.75rem; }
+        .brand-badge {
+            width: 2.5rem; height: 2.5rem;
             border-radius: 0.5rem;
-            background: linear-gradient(135deg, var(--violet), #4338CA);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 1.25rem;
-            color: #FFFFFF;
+            background: linear-gradient(135deg, var(--accent-bg), #3730A3);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-weight: 700; font-size: 1.25rem;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
             transition: transform 0.2s ease;
         }
+        .brand:hover .brand-badge { transform: scale(1.05); }
+        .brand-name { font-weight: 700; font-size: 1.125rem; letter-spacing: 0.05em; display: block; color: var(--ice); }
+        .brand-sub { font-size: 0.75rem; color: var(--accent-text); letter-spacing: 0.08em; text-transform: uppercase; display: block; }
 
-        .brand:hover .brand-logo {
-            transform: scale(1.05);
-        }
+        .nav-desktop { display: none; align-items: center; gap: 2rem; }
+        .nav-link { font-size: 0.875rem; font-weight: 600; color: var(--slate-300); transition: color 0.2s ease; }
+        .nav-link:hover { color: var(--accent-text); }
 
-        .brand-name {
-            display: block;
-            font-weight: 700;
-            font-size: 1.1rem;
-            letter-spacing: 0.05em;
-            color: var(--ice);
-        }
-
-        .brand-sub {
-            display: block;
-            font-size: 0.72rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #A5A2FF;
-        }
-
-        .nav-links {
-            display: none;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .nav-link {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--muted);
-            transition: color 0.2s ease;
-        }
-
-        .nav-link:hover {
-            color: #FFFFFF;
-        }
-
-        .nav-cta {
-            padding: 0.55rem 1.15rem;
+        .btn-pill {
+            padding: 0.55rem 1.1rem;
             border-radius: 9999px;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            background-color: var(--violet);
-            color: #FFFFFF;
-            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            background: var(--accent-bg);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         }
+        .btn-pill:hover { background: var(--accent-bg-hover); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79, 70, 229, 0.45); }
 
-        .nav-cta:hover {
-            background-color: #4A44E0;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(88, 82, 242, 0.4);
-        }
+        .menu-btn { padding: 0.5rem; color: var(--slate-300); display: inline-flex; align-items: center; justify-content: center; }
+        .menu-btn:hover { color: var(--accent-text); }
 
-        .menu-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.5rem;
-            color: var(--ice);
-        }
-
-        @media (min-width: 768px) {
-            .nav-links { display: flex; }
-            .menu-btn { display: none; }
-        }
-
-        /* Opaque Mobile Drawer */
-        .mobile-menu {
+        /* Mobile Drawer */
+        .mobile-drawer {
             position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0 0 0 auto;
             width: 100%;
             max-width: 20rem;
-            background-color: #171F35;
-            border-left: 1px solid var(--border);
-            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
+            background: var(--navy);
+            border-left: 1px solid rgba(165, 162, 255, 0.25);
+            box-shadow: -12px 0 32px rgba(0, 0, 0, 0.6);
             transform: translateX(100%);
             transition: transform 0.3s ease;
             z-index: 60;
             display: flex;
             flex-direction: column;
         }
-
-        .mobile-menu.open {
-            transform: translateX(0);
-        }
-
-        .mobile-menu-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .mobile-drawer.open { transform: translateX(0); }
+        .drawer-header {
+            display: flex; align-items: center; justify-content: space-between;
             padding: 1.5rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            background-color: #171F35;
+        }
+        .drawer-links {
+            display: flex; flex-direction: column; gap: 1.5rem;
+            padding: 1.5rem; font-size: 1.125rem; flex: 1;
+        }
+        .drawer-cta {
+            margin-top: 0.5rem; padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .mobile-menu-body {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-            padding: 1.5rem;
-            font-size: 1.1rem;
-            background-color: #171F35;
-            flex: 1;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 7rem 0 4rem;
-            position: relative;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        @media (min-width: 1024px) {
-            .hero-grid {
-                grid-template-columns: 7fr 5fr;
-            }
-        }
-
-        .hero-content {
-            text-align: center;
-        }
-
-        @media (min-width: 1024px) {
-            .hero-content {
-                text-align: left;
-            }
-        }
-
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.4rem 0.9rem;
-            border-radius: 9999px;
-            background: rgba(88, 82, 242, 0.18);
-            border: 1px solid rgba(124, 120, 255, 0.4);
-            color: #C7C5FF;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-        }
-
-        .status-dot {
-            width: 0.5rem;
-            height: 0.5rem;
-            border-radius: 50%;
-            background-color: #8E8AFF;
-        }
-
-        .hero-title {
-            font-size: clamp(2.35rem, 5vw, 4.25rem);
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            margin-bottom: 1.5rem;
-        }
-
-        .gradient-text {
-            background: linear-gradient(90deg, #9894FF, #C4C2FF);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-desc {
-            font-size: 1.08rem;
-            color: var(--muted);
-            max-width: 36rem;
-            margin: 0 auto 2rem;
-        }
-
-        @media (min-width: 1024px) {
-            .hero-desc {
-                margin-left: 0;
-            }
-        }
-
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: center;
-        }
-
-        @media (min-width: 1024px) {
-            .btn-group {
-                justify-content: flex-start;
-            }
-        }
-
+        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.6rem;
-            padding: 0.95rem 1.75rem;
+            gap: 0.65rem;
+            padding: 0.95rem 1.85rem;
             border-radius: 0.75rem;
             font-weight: 700;
             font-size: 0.95rem;
-            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: all 0.2s ease;
         }
-
-        .btn:hover {
+        .btn-primary {
+            background: var(--accent-bg);
+            color: var(--white);
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--accent-bg-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(79, 70, 229, 0.45);
+        }
+        .btn-secondary {
+            background: rgba(23, 31, 53, 0.8);
+            border: 1px solid rgba(165, 162, 255, 0.4);
+            color: var(--ice);
+        }
+        .btn-secondary:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent-text);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            border: 1px solid rgba(165, 162, 255, 0.35);
+            color: var(--ice);
+        }
+        .btn-outline:hover {
+            background: rgba(79, 70, 229, 0.2);
+            border-color: var(--accent-text);
             transform: translateY(-2px);
         }
 
-        .btn-primary {
-            background-color: var(--violet);
-            color: #FFFFFF;
-            box-shadow: 0 10px 25px rgba(88, 82, 242, 0.3);
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 7rem 0 4rem;
+            overflow: hidden;
         }
-
-        .btn-primary:hover {
-            background-color: #4A44E0;
-            box-shadow: 0 14px 30px rgba(88, 82, 242, 0.45);
+        .hero-glow-1 {
+            position: absolute; top: 25%; left: 50%; transform: translate(-50%, -50%);
+            width: 36rem; height: 36rem; border-radius: 50%;
+            background: rgba(105, 101, 255, 0.12);
+            filter: blur(130px); pointer-events: none;
         }
+        .hero-glow-2 {
+            position: absolute; bottom: 2rem; right: 2rem;
+            width: 24rem; height: 24rem; border-radius: 50%;
+            background: rgba(79, 70, 229, 0.12);
+            filter: blur(110px); pointer-events: none;
+        }
+        .hero-grid {
+            position: relative; z-index: 10;
+            display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center;
+        }
+        .hero-content { text-align: center; }
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.4rem 0.9rem; border-radius: 9999px;
+            background: rgba(79, 70, 229, 0.18);
+            border: 1px solid rgba(165, 162, 255, 0.35);
+            color: var(--accent-text);
+            font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        .pulse-dot {
+            width: 0.5rem; height: 0.5rem; border-radius: 50%;
+            background: var(--accent-text);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-        .btn-secondary {
-            background-color: var(--navy);
+        .hero-title {
+            font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
             color: var(--ice);
-            border: 1px solid rgba(124, 120, 255, 0.4);
+            margin-bottom: 1.5rem;
         }
-
-        .btn-secondary:hover {
-            background-color: var(--surface-hover);
-            border-color: var(--violet-bright);
-            box-shadow: 0 10px 25px rgba(88, 82, 242, 0.2);
+        .gradient-text {
+            background: linear-gradient(90deg, #A5A2FF, #C7D2FE, #818CF8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
-
-        .btn-outline {
-            background-color: transparent;
-            color: var(--ice);
-            border: 1px solid rgba(124, 120, 255, 0.35);
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--slate-300);
+            max-width: 36rem;
+            margin: 0 auto 2rem;
+            line-height: 1.65;
         }
-
-        .btn-outline:hover {
-            background-color: rgba(88, 82, 242, 0.15);
-            border-color: var(--violet-bright);
+        .hero-actions {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;
         }
 
         /* Profile Card */
-        .profile-wrap {
-            display: flex;
-            justify-content: center;
-        }
-
+        .profile-wrap { display: flex; justify-content: center; }
         .profile-card {
             position: relative;
-            width: 100%;
-            max-width: 21rem;
+            width: 18rem;
             aspect-ratio: 1 / 1;
-            border-radius: 1.25rem;
+            border-radius: 1rem;
             padding: 0.5rem;
-            background: var(--navy);
-            border: 1px solid var(--border);
-            box-shadow: 0 0 40px -5px rgba(88, 82, 242, 0.25);
             overflow: hidden;
-            cursor: zoom-in;
+            box-shadow: 0 0 40px -5px rgba(105, 101, 255, 0.25);
         }
-
         .profile-inner {
-            width: 100%;
-            height: 100%;
-            border-radius: 0.85rem;
+            width: 100%; height: 100%;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, var(--navy), var(--surface));
             overflow: hidden;
-            background: var(--surface);
             position: relative;
         }
-
         .profile-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top;
-            display: block;
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: top;
             transition: transform 0.5s ease;
         }
-
-        .profile-card:hover .profile-img {
-            transform: scale(1.08);
+        .profile-card:hover .profile-img { transform: scale(1.08); }
+        .profile-fallback {
+            position: absolute; inset: 0;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            padding: 1.5rem; text-align: center;
         }
-
-        .profile-badge {
-            position: absolute;
-            bottom: 1.25rem;
-            left: 1.25rem;
-            right: 1.25rem;
-            background: rgba(23, 31, 53, 0.94);
-            border: 1px solid rgba(124, 120, 255, 0.35);
+        .profile-caption {
+            position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; z-index: 20;
+            background: rgba(23, 31, 53, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(165, 162, 255, 0.3);
             border-radius: 0.75rem;
             padding: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
+            display: flex; align-items: center; gap: 0.75rem;
         }
-
-        .badge-avatar {
-            width: 2.25rem;
-            height: 2.25rem;
-            border-radius: 0.5rem;
-            background: rgba(88, 82, 242, 0.25);
-            color: #C7C5FF;
-            font-weight: 800;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+        .avatar-initials {
+            width: 2.25rem; height: 2.25rem; border-radius: 0.5rem;
+            background: rgba(79, 70, 229, 0.35);
+            color: var(--accent-text);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.875rem; flex-shrink: 0;
         }
-
-        .badge-name {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--muted);
-        }
-
-        .badge-role {
-            display: block;
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--ice);
-        }
+        .caption-name { font-size: 0.75rem; color: var(--slate-300); display: block; }
+        .caption-role { font-size: 0.875rem; font-weight: 600; color: var(--ice); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         /* Sections */
-        .section {
-            padding: 5.5rem 0;
-        }
-
-        .section-navy {
-            background-color: var(--navy);
-        }
-
-        .section-midnight {
-            background-color: var(--midnight);
-        }
-
-        .section-header {
-            text-align: center;
-            max-width: 44rem;
-            margin: 0 auto 3.5rem;
-        }
-
+        .section { padding: 6rem 0; position: relative; }
+        .section-navy { background-color: var(--navy); }
+        .section-midnight { background-color: var(--midnight); }
+        .section-header { text-align: center; max-width: 48rem; margin: 0 auto 4rem; }
         .section-eyebrow {
             display: block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: #A5A2FF;
-            margin-bottom: 0.5rem;
-        }
-
-        .section-title {
-            font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-            font-weight: 800;
-            letter-spacing: -0.01em;
+            color: var(--accent-text);
+            font-size: 0.75rem; font-weight: 700;
+            letter-spacing: 0.1em; text-transform: uppercase;
             margin-bottom: 0.75rem;
         }
+        .section-title {
+            font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+            font-weight: 800; color: var(--ice);
+            letter-spacing: -0.02em; margin-bottom: 1rem;
+        }
+        .section-desc { color: var(--slate-300); font-size: 1rem; }
 
-        .section-subtitle {
-            color: var(--muted);
-            font-size: 1rem;
+        /* Grids */
+        .grid-4 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        .grid-3 { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+        .reels-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; justify-items: center; }
+
+        /* Cards */
+        .skill-card { padding: 1.75rem; border-radius: 1rem; }
+        .skill-card:hover { transform: translateY(-4px); }
+        .skill-icon {
+            width: 3rem; height: 3rem; border-radius: 0.75rem;
+            background: rgba(79, 70, 229, 0.2);
+            border: 1px solid rgba(165, 162, 255, 0.35);
+            color: var(--accent-text);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; margin-bottom: 1.25rem;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .skill-card:hover .skill-icon { background: var(--accent-bg); color: var(--white); }
+        .card-title { font-size: 1.125rem; font-weight: 700; color: var(--ice); margin-bottom: 0.5rem; }
+        .card-text { font-size: 0.9rem; color: var(--slate-300); line-height: 1.6; }
+
+        .highlight-card {
+            padding: 2rem; border-radius: 1rem;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .highlight-card:hover { transform: translateY(-4px); }
+        .highlight-tag {
+            display: block; font-size: 0.75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.06em;
+            color: var(--accent-text); margin-bottom: 0.5rem;
+        }
+        .highlight-title { font-size: 1.25rem; font-weight: 700; color: var(--ice); margin-bottom: 0.75rem; }
+        .highlight-footer {
+            padding-top: 1.25rem; margin-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 0.8rem; font-weight: 600; color: var(--accent-text);
         }
 
-        /* Cards Grid */
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.75rem;
-        }
-
-        .card {
-            background-color: rgba(31, 41, 67, 0.65);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1.75rem;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--violet-bright);
-        }
-
-        .icon-box {
-            width: 3rem;
-            height: 3rem;
-            border-radius: 0.75rem;
-            background: rgba(88, 82, 242, 0.18);
-            border: 1px solid rgba(124, 120, 255, 0.35);
-            color: #C7C5FF;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.25rem;
-        }
-
-        .card h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 0.6rem;
-            color: var(--ice);
-        }
-
-        .card p {
-            font-size: 0.92rem;
-            color: var(--muted);
-        }
-
-        .card-footer-tag {
-            margin-top: 1.25rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #B4B1FF;
-        }
-
-        /* Reels Grid (Zero-Lag Facade Cards -> Instant Click-to-Load Embed) */
-        .reels-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 1.5rem;
-            justify-items: center;
-        }
-
+        /* Reels */
         .reel-card {
-            width: 100%;
-            max-width: 320px;
-            height: 520px;
-            border-radius: 1rem;
-            overflow: hidden;
-            background: linear-gradient(160deg, #1F2943 0%, #0B1020 100%);
-            border: 1px solid rgba(124, 120, 255, 0.35);
-            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+            width: 100%; max-width: 320px; height: 520px;
+            border-radius: 1rem; overflow: hidden;
+            border: 2px solid rgba(165, 162, 255, 0.3);
+            background: var(--midnight);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
             position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            text-align: center;
-            transition: transform 0.25s ease, border-color 0.25s ease;
         }
+        .reel-card iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+        .load-more-wrap { margin-top: 2.5rem; text-align: center; }
 
-        .reel-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--violet-bright);
+        /* Contact */
+        .contact-actions {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
         }
-
-        .reel-card.active {
-            padding: 0;
-            background: #FFFFFF;
-        }
-
-        .reel-play-btn {
-            width: 4.25rem;
-            height: 4.25rem;
-            border-radius: 9999px;
-            background: var(--violet);
-            color: #FFFFFF;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 25px rgba(88, 82, 242, 0.45);
-            margin-bottom: 1.25rem;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-
-        .reel-card:hover .reel-play-btn {
-            transform: scale(1.08);
-            background-color: #4A44E0;
-        }
-
-        .reel-label {
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: var(--ice);
-            margin-bottom: 0.35rem;
-        }
-
-        .reel-hint {
-            font-size: 0.82rem;
-            color: var(--muted);
-            margin-bottom: 1.25rem;
-        }
-
-        .reel-ext-link {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: #B4B1FF;
-            text-decoration: underline;
-        }
-
-        .reel-iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
+        .contact-actions .btn { width: 100%; }
 
         /* Footer */
         .site-footer {
-            background-color: var(--navy);
-            border-top: 1px solid var(--border);
+            background: var(--navy);
+            border-top: 1px solid rgba(165, 162, 255, 0.18);
             padding: 2.5rem 0;
         }
-
         .footer-inner {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.5rem;
+            display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1.5rem;
         }
-
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            font-size: 0.9rem;
-            color: var(--muted);
+        .footer-brand { display: flex; align-items: center; gap: 0.75rem; }
+        .footer-badge {
+            width: 2rem; height: 2rem; border-radius: 0.5rem;
+            background: var(--accent-bg); color: var(--white);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.875rem;
         }
-
-        .footer-links a:hover {
-            color: #FFFFFF;
+        .footer-copy { font-size: 0.875rem; font-weight: 600; color: var(--ice); }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; font-size: 0.875rem; color: var(--slate-300); }
+        .footer-links a:hover { color: var(--accent-text); }
+        .back-top {
+            width: 2.5rem; height: 2.5rem; border-radius: 0.75rem;
+            background: var(--midnight); border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--slate-300); display: inline-flex; align-items: center; justify-content: center;
+            transition: all 0.2s ease;
         }
+        .back-top:hover { background: var(--accent-bg); color: var(--white); transform: translateY(-2px); }
 
-        .top-btn {
-            width: 2.5rem;
-            height: 2.5rem;
-            border-radius: 0.65rem;
-            background-color: var(--midnight);
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--ice);
-            transition: background-color 0.2s ease, transform 0.2s ease;
+        /* Responsive Breakpoints */
+        @media (min-width: 640px) {
+            .profile-card { width: 20rem; }
+            .reels-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-actions { flex-direction: row; flex-wrap: wrap; }
+            .contact-actions .btn { width: auto; }
+            .footer-inner { flex-direction: row; }
         }
-
-        .top-btn:hover {
-            background-color: var(--violet);
-            transform: translateY(-2px);
+        @media (min-width: 768px) {
+            .nav-desktop { display: flex; }
+            .menu-btn { display: none; }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (min-width: 1024px) {
+            .hero-grid { grid-template-columns: 7fr 5fr; }
+            .hero-content { text-align: left; }
+            .hero-desc { margin-left: 0; }
+            .hero-actions { justify-content: flex-start; }
+            .grid-4 { grid-template-columns: repeat(4, 1fr); }
+            .reels-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (min-width: 1280px) {
+            .reels-grid { grid-template-columns: repeat(4, 1fr); }
         }
     </style>
 </head>
 <body>
 
     <!-- Header & Navigation -->
-    <header class="site-header">
-        <div class="container nav-inner">
+    <header id="header" class="site-header">
+        <div class="container header-inner">
             <a href="#hero" class="brand">
-                <span class="brand-logo" aria-hidden="true">A</span>
-                <span>
+                <div class="brand-badge" aria-hidden="true">A</div>
+                <div>
                     <span class="brand-name">ABHINAV TP</span>
                     <span class="brand-sub">Digital Marketing &amp; Presenter</span>
-                </span>
+                </div>
             </a>
 
-            <nav class="nav-links" aria-label="Main Navigation">
+            <!-- Desktop Navigation -->
+            <nav class="nav-desktop" aria-label="Main Navigation">
                 <a href="#skills" class="nav-link">Core Skills</a>
                 <a href="#highlights" class="nav-link">Highlights</a>
                 <a href="#presenting" class="nav-link">Instagram Reels</a>
-                <a href="#contact" class="nav-cta">Get in Touch</a>
+                <a href="#contact" class="btn-pill">Get in Touch</a>
             </nav>
 
-            <button id="menu-btn" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <!-- Mobile Hamburger Button -->
+            <button id="menu-btn" class="menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="icon" style="width:1.6rem;height:1.6rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
             </button>
         </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <nav id="mobile-menu" class="mobile-drawer" aria-label="Mobile Navigation">
+            <div class="drawer-header">
+                <span style="font-weight:700;font-size:1.125rem;color:var(--ice)">Menu</span>
+                <button id="close-menu-btn" class="menu-btn" aria-label="Close Navigation Menu">
+                    <svg class="icon" style="width:1.5rem;height:1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.71L12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.3 19.71 2.89 18.3 9.17 12 2.89 5.71 4.3 4.29l6.29 6.3 6.3-6.3z"/></svg>
+                </button>
+            </div>
+            <div class="drawer-links">
+                <a href="#skills" class="mobile-link nav-link">Core Skills</a>
+                <a href="#highlights" class="mobile-link nav-link">Highlights</a>
+                <a href="#presenting" class="mobile-link nav-link">Instagram Reels</a>
+                <a href="#contact" class="mobile-link nav-link">Contact</a>
+                <div class="drawer-cta">
+                    <a href="#contact" class="mobile-link btn btn-primary" style="width:100%">Get in Touch</a>
+                </div>
+            </div>
+        </nav>
     </header>
 
-    <!-- Opaque Mobile Navigation Drawer -->
-    <aside id="mobile-menu" class="mobile-menu" aria-label="Mobile Navigation" aria-hidden="true">
-        <div class="mobile-menu-header">
-            <span style="font-weight:700; font-size:1.1rem;">Menu</span>
-            <button id="close-menu-btn" aria-label="Close navigation menu" style="padding:0.4rem;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-        </div>
-        <nav class="mobile-menu-body">
-            <a href="#skills" class="mobile-link nav-link">Core Skills</a>
-            <a href="#highlights" class="mobile-link nav-link">Highlights</a>
-            <a href="#presenting" class="mobile-link nav-link">Instagram Reels</a>
-            <a href="#contact" class="mobile-link nav-link">Contact</a>
-            <a href="#contact" class="mobile-link btn btn-primary" style="margin-top:1rem;">Get in Touch</a>
-        </nav>
-    </aside>
-
+    <!-- Main Landmark for Accessibility -->
     <main>
         <!-- Hero Section -->
         <section id="hero" class="hero">
+            <div class="hero-glow-1" aria-hidden="true"></div>
+            <div class="hero-glow-2" aria-hidden="true"></div>
+
             <div class="container hero-grid">
                 <div class="hero-content">
-                    <div class="status-pill">
-                        <span class="status-dot" aria-hidden="true"></span>
+                    <div class="status-badge">
+                        <span class="pulse-dot" aria-hidden="true"></span>
                         Available for Projects &amp; Collaborations
                     </div>
                     <h1 class="hero-title">
@@ -770,40 +544,43 @@
                     <p class="hero-desc">
                         Digital Marketing Executive &amp; On-Camera Host. I focus on SEO, social media content, and engaging video presenting, with basic familiarity in Google and Meta ads and ad creative support.
                     </p>
-                    <div class="btn-group">
+                    <div class="hero-actions">
                         <a href="#presenting" class="btn btn-primary">
                             Watch Instagram Reels
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
                         </a>
-                        <a href="./Abhinav-TP-CV.pdf" download="Abhinav-TP-CV.pdf" class="btn btn-secondary">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <a href="Abhinav-TP-CV.pdf" download="Abhinav-TP-CV.pdf" class="btn btn-secondary">
+                            <svg class="icon" style="color:var(--accent-text)" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v12.17l3.59-3.58L17 12l-5 5-5-5 1.41-1.41L11 14.17V2h1z"/></svg>
                             Download CV
                         </a>
-                        <a href="#contact" class="btn btn-outline">
-                            Get in Touch
-                        </a>
+                        <a href="#contact" class="btn btn-outline">Get in Touch</a>
                     </div>
                 </div>
 
-                <!-- Square Profile Card -->
+                <!-- Profile Card -->
                 <div class="profile-wrap">
-                    <div class="profile-card">
+                    <div class="profile-card glass-card">
                         <div class="profile-inner">
                             <img
-                                src="./abhinav-profile.webp"
-                                alt="Abhinav TP — Digital Marketing Executive and Social Media Presenter"
+                                src="abhinav-profile.webp"
+                                alt="Portrait of Abhinav TP"
                                 width="400"
                                 height="400"
                                 fetchpriority="high"
                                 decoding="async"
                                 class="profile-img"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                             >
+                            <div class="profile-fallback">
+                                <span style="font-weight:700;color:var(--ice)">Abhinav TP</span>
+                                <span style="font-size:0.75rem;color:var(--accent-text);margin-top:0.25rem">Profile Image</span>
+                            </div>
                         </div>
-                        <div class="profile-badge">
-                            <div class="badge-avatar" aria-hidden="true">AT</div>
-                            <div>
-                                <span class="badge-name">Abhinav TP</span>
-                                <span class="badge-role">Digital Marketing &amp; Presenter</span>
+                        <div class="profile-caption">
+                            <div class="avatar-initials" aria-hidden="true">AT</div>
+                            <div style="min-width:0">
+                                <span class="caption-name">Abhinav TP</span>
+                                <span class="caption-role">Digital Marketing &amp; Presenter</span>
                             </div>
                         </div>
                     </div>
@@ -817,110 +594,125 @@
                 <div class="section-header">
                     <span class="section-eyebrow">Capabilities</span>
                     <h2 class="section-title">Skills Built for Digital Content &amp; Search</h2>
-                    <p class="section-subtitle">Practical day-to-day execution across search visibility, short-form video hosting, social media, and ad creative support.</p>
+                    <p class="section-desc">Practical day-to-day execution across search visibility, short-form video hosting, social media, and ad creative support.</p>
                 </div>
 
                 <div class="grid-4">
-                    <article class="card">
-                        <div class="icon-box" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <article class="glass-card skill-card">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                         </div>
-                        <h3>SEO &amp; Content</h3>
-                        <p>On-page optimization, keyword research, structured content writing, blog articles, and schema markup basics.</p>
+                        <h3 class="card-title">SEO &amp; Content</h3>
+                        <p class="card-text">On-page optimization, keyword research, structured content writing, blog articles, and schema markup basics.</p>
                     </article>
 
-                    <article class="card">
-                        <div class="icon-box" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    <article class="glass-card skill-card">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg>
                         </div>
-                        <h3>Social Presenter &amp; SMM</h3>
-                        <p>On-camera presenting, short-form reel scripting, social media updates, and brand storytelling.</p>
+                        <h3 class="card-title">Social Presenter &amp; SMM</h3>
+                        <p class="card-text">On-camera presenting, short-form reel scripting, social media updates, and brand storytelling.</p>
                     </article>
 
-                    <article class="card">
-                        <div class="icon-box" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+                    <article class="glass-card skill-card">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
                         </div>
-                        <h3>Google Ads (Basics)</h3>
-                        <p>Basic familiarity with Google Ads concepts, search terms, and assisting with ad copy and creative ideas.</p>
+                        <h3 class="card-title">Google Ads (Basics)</h3>
+                        <p class="card-text">Basic familiarity with Google Ads concepts, search terms, and assisting with ad copy and creative ideas.</p>
                     </article>
 
-                    <article class="card">
-                        <div class="icon-box" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <article class="glass-card skill-card">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 000 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3 4a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
                         </div>
-                        <h3>Meta Ads (Basics)</h3>
-                        <p>Basic familiarity with Instagram and Facebook ad fundamentals and helping create visual and video ad creatives.</p>
+                        <h3 class="card-title">Meta Ads (Basics)</h3>
+                        <p class="card-text">Basic familiarity with Instagram and Facebook ad fundamentals and helping create visual and video ad creatives.</p>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Highlights Section -->
+        <!-- Highlights / Key Areas of Work -->
         <section id="highlights" class="section section-midnight">
             <div class="container">
                 <div class="section-header">
                     <span class="section-eyebrow">Work &amp; Execution</span>
                     <h2 class="section-title">Key Areas of Work</h2>
-                    <p class="section-subtitle">Clear, structured deliverables across search content, ad creative assistance, and on-camera reels.</p>
+                    <p class="section-desc">Clear, structured deliverables across search content, ad creative assistance, and on-camera reels.</p>
                 </div>
 
                 <div class="grid-3">
-                    <article class="card">
-                        <span class="section-eyebrow">Search &amp; Content</span>
-                        <h3>SEO Articles &amp; Page Structure</h3>
-                        <p>Writing structured, search-friendly articles, organizing headings and metadata, and implementing schema markups.</p>
-                        <div class="card-footer-tag">Organic Search &amp; Content</div>
+                    <article class="glass-card highlight-card">
+                        <div>
+                            <span class="highlight-tag">Search &amp; Content</span>
+                            <h3 class="highlight-title">SEO Articles &amp; Page Structure</h3>
+                            <p class="card-text">Writing structured, search-friendly articles, organizing headings and metadata, and implementing schema markups.</p>
+                        </div>
+                        <div class="highlight-footer">Organic Search &amp; Content</div>
                     </article>
 
-                    <article class="card">
-                        <span class="section-eyebrow">Creative Assistance</span>
-                        <h3>Ad Creatives &amp; Basic Ad Support</h3>
-                        <p>Assisting teams with ad visuals, reel concepts, and basic familiarity with Google and Meta ad formats.</p>
-                        <div class="card-footer-tag">Creatives &amp; Fundamentals</div>
+                    <article class="glass-card highlight-card">
+                        <div>
+                            <span class="highlight-tag">Creative Assistance</span>
+                            <h3 class="highlight-title">Ad Creatives &amp; Basic Ad Support</h3>
+                            <p class="card-text">Assisting teams with ad visuals, reel concepts, and basic familiarity with Google and Meta ad formats.</p>
+                        </div>
+                        <div class="highlight-footer">Creatives &amp; Fundamentals</div>
                     </article>
 
-                    <article class="card">
-                        <span class="section-eyebrow">On-Camera &amp; Social</span>
-                        <h3>Presenter-Led Reels &amp; Shorts</h3>
-                        <p>Scripting, hosting, and presenting short-form videos for Instagram and social channels with clear delivery.</p>
-                        <div class="card-footer-tag">Video Hosting &amp; Social Media</div>
+                    <article class="glass-card highlight-card">
+                        <div>
+                            <span class="highlight-tag">On-Camera &amp; Social</span>
+                            <h3 class="highlight-title">Presenter-Led Reels &amp; Shorts</h3>
+                            <p class="card-text">Scripting, hosting, and presenting short-form videos for Instagram and social channels with clear delivery.</p>
+                        </div>
+                        <div class="highlight-footer">Video Hosting &amp; Social Media</div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Presenting Showreel Section (19 Reels in Order) -->
+        <!-- Presenting Showreel Section (Progressive Loading via IntersectionObserver) -->
         <section id="presenting" class="section section-navy">
             <div class="container">
-                <div class="section-header">
+                <div class="section-header" style="margin-bottom:3rem">
                     <span class="section-eyebrow">On-Camera Presence</span>
                     <h2 class="section-title">Social Media Presenter Reels</h2>
-                    <p class="section-subtitle">Select any Reel below to load and play the Instagram embed right on the page, or open it directly on Instagram.</p>
+                    <p class="section-desc">Click the play button on any Reel below to watch directly on the page or open on Instagram.</p>
                 </div>
 
                 <div id="reelsGrid" class="reels-grid"></div>
+                <div id="loadMoreWrap" class="load-more-wrap" style="display:none">
+                    <button id="loadMoreBtn" class="btn btn-secondary">Load More Reels</button>
+                </div>
             </div>
         </section>
 
         <!-- Contact Section -->
         <section id="contact" class="section section-midnight">
-            <div class="container" style="text-align:center; max-width:56rem;">
+            <div class="container-sm" style="text-align:center">
                 <span class="section-eyebrow">Connect</span>
                 <h2 class="section-title">Ready to Grow Your Brand Reach?</h2>
-                <p class="section-subtitle" style="margin-bottom:2.5rem;">Available for marketing roles, SEO and content projects, and video presenting collaborations.</p>
+                <p class="section-desc" style="max-width:36rem;margin:0 auto 2.5rem">
+                    Available for marketing roles, SEO and content projects, and video presenting collaborations.
+                </p>
 
-                <div class="btn-group" style="justify-content:center;">
+                <div class="contact-actions">
                     <a href="mailto:abhinavtp613@gmail.com" class="btn btn-primary">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                         Email Me Directly
                     </a>
-                    <a href="./Abhinav-TP-CV.pdf" download="Abhinav-TP-CV.pdf" class="btn btn-secondary">
+                    <a href="Abhinav-TP-CV.pdf" download="Abhinav-TP-CV.pdf" class="btn btn-secondary">
+                        <svg class="icon" style="color:var(--accent-text)" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v12.17l3.59-3.58L17 12l-5 5-5-5 1.41-1.41L11 14.17V2h1z"/></svg>
                         Download CV
                     </a>
                     <a href="https://www.linkedin.com/in/abhinav-tp-512961397/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        <svg class="icon" style="color:var(--accent-text)" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
                         LinkedIn
                     </a>
                     <a href="https://www.instagram.com/_abhin_a_v__/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        <svg class="icon" style="color:var(--accent-text)" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5M12 7a5 5 0 110 10 5 5 0 010-10m0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
                         Instagram
                     </a>
                 </div>
@@ -931,24 +723,25 @@
     <!-- Footer -->
     <footer class="site-footer">
         <div class="container footer-inner">
-            <div class="brand">
-                <span class="brand-logo" style="width:2rem; height:2rem; font-size:0.9rem;" aria-hidden="true">A</span>
-                <span style="font-size:0.9rem; font-weight:600;">&copy; 2026 Abhinav TP. All rights reserved.</span>
+            <div class="footer-brand">
+                <div class="footer-badge" aria-hidden="true">A</div>
+                <span class="footer-copy">&copy; 2026 Abhinav TP. All rights reserved.</span>
             </div>
-            <nav class="footer-links" aria-label="Footer Navigation">
+            <div class="footer-links">
                 <a href="#skills">Core Skills</a>
                 <a href="#highlights">Highlights</a>
                 <a href="#presenting">Instagram Reels</a>
                 <a href="#contact">Contact</a>
-            </nav>
-            <button id="back-to-top" class="top-btn" aria-label="Back to top">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </div>
+            <button id="back-to-top" class="back-top" aria-label="Back to top">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
             </button>
         </div>
     </footer>
 
+    <!-- Deferred Interactive JS -->
     <script>
-        // Mobile Drawer Toggle
+        // Mobile Drawer
         const menuBtn = document.getElementById('menu-btn');
         const closeMenuBtn = document.getElementById('close-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -956,20 +749,28 @@
 
         function setMenuOpen(isOpen) {
             mobileMenu.classList.toggle('open', isOpen);
-            mobileMenu.setAttribute('aria-hidden', String(!isOpen));
             menuBtn.setAttribute('aria-expanded', String(isOpen));
         }
 
-        menuBtn.addEventListener('click', () => setMenuOpen(true));
+        menuBtn.addEventListener('click', () => setMenuOpen(!mobileMenu.classList.contains('open')));
         closeMenuBtn.addEventListener('click', () => setMenuOpen(false));
         mobileLinks.forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('open')) setMenuOpen(false);
+        });
 
-        // Back to top
+        // Header Scroll Shadow (Passive Listener)
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 40);
+        }, { passive: true });
+
+        // Back to Top
         document.getElementById('back-to-top').addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // 19 Instagram Reels (Exact Order, Zero Third-Party Blocking Until Played)
+        // Progressive Instagram Reels Loader (0 third-party iframes on initial load)
         const instagramReels = [
             { shortcode: "DfR0zd8Dksj", title: "Presenter Reel #01" },
             { shortcode: "DfKC5LjHxsC", title: "Presenter Reel #02" },
@@ -993,40 +794,53 @@
         ];
 
         const reelsGrid = document.getElementById('reelsGrid');
+        const loadMoreWrap = document.getElementById('loadMoreWrap');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const presentingSection = document.getElementById('presenting');
+        const BATCH_SIZE = 4;
+        let renderedCount = 0;
 
-        instagramReels.forEach((reel) => {
-            const card = document.createElement('div');
-            card.className = 'reel-card';
+        function renderNextBatch() {
+            const slice = instagramReels.slice(renderedCount, renderedCount + BATCH_SIZE);
+            const fragment = document.createDocumentFragment();
 
-            const playBtn = document.createElement('button');
-            playBtn.type = 'button';
-            playBtn.className = 'reel-play-btn';
-            playBtn.setAttribute('aria-label', `Load and play ${reel.title}`);
-            playBtn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
-
-            const label = document.createElement('div');
-            label.className = 'reel-label';
-            label.textContent = reel.title;
-
-            const hint = document.createElement('div');
-            hint.className = 'reel-hint';
-            hint.textContent = 'Click to load Instagram Reel';
-
-            const extLink = document.createElement('a');
-            extLink.href = `https://www.instagram.com/reel/${reel.shortcode}/`;
-            extLink.target = '_blank';
-            extLink.rel = 'noopener noreferrer';
-            extLink.className = 'reel-ext-link';
-            extLink.textContent = 'Open on Instagram';
-
-            playBtn.addEventListener('click', () => {
-                card.classList.add('active');
-                card.innerHTML = `<iframe src="https://www.instagram.com/reel/${reel.shortcode}/embed/" title="${reel.title}" class="reel-iframe" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
+            slice.forEach((reel) => {
+                const card = document.createElement('div');
+                card.className = 'reel-card';
+                const iframe = document.createElement('iframe');
+                iframe.src = `https://www.instagram.com/reel/${reel.shortcode}/embed/`;
+                iframe.title = reel.title;
+                iframe.loading = 'lazy';
+                iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+                card.appendChild(iframe);
+                fragment.appendChild(card);
             });
 
-            card.append(playBtn, label, hint, extLink);
-            reelsGrid.appendChild(card);
-        });
+            reelsGrid.appendChild(fragment);
+            renderedCount += slice.length;
+
+            if (renderedCount < instagramReels.length) {
+                loadMoreWrap.style.display = 'block';
+                loadMoreBtn.textContent = `Load More Reels (${instagramReels.length - renderedCount} remaining)`;
+            } else {
+                loadMoreWrap.style.display = 'none';
+            }
+        }
+
+        loadMoreBtn.addEventListener('click', renderNextBatch);
+
+        // Only mount the first batch when the user scrolls near the Reels section
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    renderNextBatch();
+                    observer.disconnect();
+                }
+            }, { rootMargin: '200px 0px' });
+            observer.observe(presentingSection);
+        } else {
+            renderNextBatch();
+        }
     </script>
 </body>
 </html>
